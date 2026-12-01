@@ -10,14 +10,14 @@
 
 This project analyzes Accounts Payable (AP) payment data to evaluate whether the Vehicle segment should be moved to a centralized payment run.
 
-The analysis covers invoice and payment records from SAP and Oracle across multiple entities and business segments, with a focus on payment performance, data quality, payment exceptions, and potential duplicate invoices.
+The analysis covers invoice and payment records from SAP and Oracle across multiple entities and business segments, focusing on payment performance, data quality, payment exceptions, and potential duplicate invoices.
 
 ## Objectives
 
 - Analyze monthly and segment-level on-time payment performance.
 - Identify data-quality issues in invoice, payment, and FX records.
 - Aggregate partial payments and assess payment status.
-- Identify unmatched payments and other reconciliation exceptions.
+- Identify unmatched payments and reconciliation exceptions.
 - Screen for exact and near-duplicate invoices.
 - Estimate potential duplicate-invoice exposure.
 - Develop a repeatable Python ETL and analysis pipeline.
@@ -39,7 +39,7 @@ The analysis covers invoice and payment records from SAP and Oracle across multi
 
 The Vehicle segment has a relatively low on-time payment rate, significant missing invoice amounts, and duplicate-invoice candidates requiring investigation.
 
-Recommended next steps:
+### Recommended Next Steps
 
 1. Review and validate duplicate-invoice candidates.
 2. Resolve missing invoice amounts and supporting records.
@@ -57,7 +57,7 @@ The analysis includes:
 - Invoice and payment matching using normalized keys.
 - FX conversion using valid currency-month rates.
 - Identification of missing amounts, dates, currencies, and FX rates.
-- Retention of unmatched and unreliable payment records in exception analysis.
+- Retention of unmatched and unreliable payment records for exception review.
 - Reconciliation of source, cleaned, matched, and excluded record counts.
 
 ## Tools and Technologies
@@ -73,22 +73,35 @@ The analysis includes:
 
 ```text
 Case-A-AP-Payment-Analysis/
-├── input_data/
-│   ├── ap_invoices_sap.csv
-│   ├── ap_invoices_oracle.csv
-│   ├── ap_payments.csv
-│   ├── vendor_master.csv
-│   ├── company_codes.csv
-│   └── fx_rates.csv
-├── code/
-│   ├── run_case_a.py
-│   ├── Case_A_Analysis.ipynb
-│   └── README.txt
-├── Case_A_Results.xlsx
-└── duplicate_analysis.xlsx
+└── submission_JanhviMishra_case_a/
+    ├── input_data/
+    │   ├── ap_invoices_sap.csv
+    │   ├── ap_invoices_oracle.csv
+    │   ├── ap_payments.csv
+    │   ├── vendor_master.csv
+    │   ├── company_codes.csv
+    │   └── fx_rates.csv
+    ├── code/
+    │   ├── run_case_a.py
+    │   ├── Case_A_Analysis.ipynb
+    │   └── README.txt
+    ├── Case_A_Results.xlsx
+    └── duplicate_analysis.xlsx
 ```
 
 ## How to Run
+
+Clone the repository:
+
+```bash
+git clone https://github.com/janhvi-mishra-data/Case-A-AP-Payment-Analysis.git
+```
+
+Navigate to the submission folder:
+
+```bash
+cd Case-A-AP-Payment-Analysis/submission_JanhviMishra_case_a
+```
 
 Install the required Python libraries:
 
@@ -96,7 +109,7 @@ Install the required Python libraries:
 python -m pip install pandas openpyxl ipython
 ```
 
-Run the analysis from the submission folder:
+Run the analysis:
 
 ```bash
 python code/run_case_a.py
